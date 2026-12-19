@@ -47,10 +47,21 @@ class CalculatorTest {
     }
 
     @Test
-    @DisplayName("multiply: сөрөг тоо")
-    void multiplyNegative() {
+    @DisplayName("multiply: сөрөг x эерэг")
+    void multiplyNegativeByPositive() {
         assertEquals(-15, calc.multiply(-3, 5));
+    }
+
+    @Test
+    @DisplayName("multiply: сөрөг x сөрөг")
+    void multiplyNegativeByNegative() {
         assertEquals(15, calc.multiply(-3, -5));
+    }
+
+    @Test
+    @DisplayName("multiply: overflow-д ArithmeticException")
+    void multiplyOverflowThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.multiply(Integer.MAX_VALUE, 2));
     }
 
     @Test
@@ -71,5 +82,24 @@ class CalculatorTest {
     void divideByZeroThrows() {
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class, () -> calc.divide(5, 0));
         assertEquals("0-д хуваах боломжгүй", e.getMessage());
+    }
+
+    @Test
+    @DisplayName("divide: хуваагдагч 0")
+    void divideZeroDividend() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
+    @DisplayName("divide: сөрөг хуваагч 0 руу тасална")
+    void divideNegativeDivisor() {
+        assertEquals(-3, calc.divide(7, -2));
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    @DisplayName("divide: Integer.MIN_VALUE / -1 overflow-д ArithmeticException")
+    void divideMinValueByMinusOneThrows() {
+        assertThrows(ArithmeticException.class, () -> calc.divide(Integer.MIN_VALUE, -1));
     }
 }
